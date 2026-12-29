@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM SMART - Sistem Informasi Manajemen SIM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🚘</div>
+            <div>
+                <h2>SIM <span>SMART</span></h2>
+                <small>Driving License System</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav>
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="pemohon">
+                <span>♙</span> Data Pemohon
+            </button>
+
+            <button class="nav-item" data-page="pendaftaran">
+                <span>＋</span> Pendaftaran
+            </button>
+
+            <button class="nav-item" data-page="pemeriksaan">
+                <span>☑</span> Pemeriksaan
+            </button>
+
+            <button class="nav-item" data-page="tilang">
+                <span>⚑</span> Riwayat Tilang
+            </button>
+
+            <button class="nav-item" data-page="hasil">
+                <span>▤</span> Hasil Keputusan
+            </button>
+
+            <button class="nav-item" data-page="riwayat">
+                <span>◷</span> Riwayat Pemeriksaan
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Sistem</small>
+                </div>
+            </div>
+            <small class="version">SIM SMART v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <h3 id="pageTitle">Dashboard</h3>
+                <small>Sistem Informasi Manajemen Surat Izin Mengemudi</small>
+            </div>
+
+            <div class="top-right">
+                <span class="online-dot"></span>
+                <span>Prototype</span>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">WELCOME TO SIM SMART</p>
+                        <h1>Dashboard <span>Overview</span></h1>
+                        <p>Kelola data dan simulasi pelayanan SIM dengan mudah.</p>
+                    </div>
+                    <div class="welcome-icon">🚘</div>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">♙</div>
+                        <p>Total Pemohon</p>
+                        <h2 id="totalPemohon">0</h2>
+                        <small>Data pendaftar</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <p>Memenuhi Syarat</p>
+                        <h2 id="totalLolos">0</h2>
+                        <small>Hasil simulasi</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">!</div>
+                        <p>Belum Memenuhi</p>
+                        <h2 id="totalBelum">0</h2>
+                        <small>Perlu pemeriksaan</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">⚑</div>
+                        <p>Riwayat Tilang</p>
+                        <h2 id="totalTilang">0</h2>
+                        <small>Pemohon pernah ditilang</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Data Pemohon Terbaru</h3>
+                                <small>Daftar pendaftaran terbaru</small>
+                            </div>
+                            <button class="text-button" onclick="showPage('pemohon')">
+                                Lihat Semua →
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Jenis SIM</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel quick-panel">
+                        <h3>Akses Cepat</h3>
+                        <p>Gunakan fitur berikut untuk memulai.</p>
+
+                        <button onclick="showPage('pendaftaran')">
+                            <span>＋</span>
+                            <div>
+                                <strong>Tambah Pemohon</strong>
+                                <small>Input data pendaftaran</small>
+                            </div>
+                        </button>
+
+                        <button onclick="showPage('pemeriksaan')">
+                            <span>☑</span>
+                            <div>
+                                <strong>Periksa Persyaratan</strong>
+                                <small>Evaluasi logika pemohon</small>
+                            </div>
+                        </button>
+
+                        <button onclick="showPage('tilang')">
+                            <span>⚑</span>
+                            <div>
+                                <strong>Riwayat Tilang</strong>
+                                <small>Kelola data pelanggaran</small>
+                            </div>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="notice">
+                    <strong>ⓘ Informasi Sistem</strong>
+                    <p>
+                        SIM SMART merupakan aplikasi simulasi akademik.
+                        Hasil pemeriksaan bukan keputusan resmi kepolisian.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- DATA PEMOHON -->
+            <section class="page" id="pemohon">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Data <span>Pemohon</span></h1>
+                        <p>Kelola seluruh data pemohon SIM.</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="showPage('pendaftaran')">
+                        + Tambah Pemohon
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="search-box">
+                        <input type="text" id="searchPemohon"
+                        placeholder="Cari nama pemohon..."
+                        oninput="renderApplicants()">
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Umur</th>
+                                    <th>Jenis SIM</th>
+                                    <th>Riwayat Tilang</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicantTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PENDAFTARAN -->
+            <section class="page" id="pendaftaran">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Pendaftaran <span>Pemohon</span></h1>
+                        <p>Masukkan data untuk simulasi pendaftaran SIM.</p>
+                    </div>
+                </div>
+
+                <div class="panel form-panel">
+
+                    <form id="registrationForm">
+
+                        <h3>Informasi Pribadi</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field full">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="nama"
+                                placeholder="Masukkan nama lengkap" required>
+                            </div>
+
+                            <div class="field">
+                                <label>Umur</label>
+                                <input type="number" id="umur"
+                                min="1" max="120" placeholder="Contoh: 20" required>
+                            </div>
+
+                            <div class="field">
+                                <label>Jenis Kelamin</label>
+                                <select id="gender" required>
+                                    <option value="">Pilih jenis kelamin</option>
+                                    <option>Laki-laki</option>
+                                    <option>Perempuan</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Jenis SIM</label>
+                                <select id="jenisSIM" required>
+                                    <option value="">Pilih jenis SIM</option>
+                                    <option value="SIM A">SIM A</option>
+                                    <option value="SIM C">SIM C</option>
+                                    <option value="SIM D">SIM D</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Tanggal Pendaftaran</label>
+                                <input type="date" id="tanggal" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <h3>Persyaratan Administrasi dan Kesehatan</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Administrasi Lengkap?</label>
+                                <select id="administrasi" required>
+                                    <option value="">Pilih jawaban</option>
+                                    <option value="ya">Ya</option>
+                                    <option value="tidak">Tidak</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Persyaratan Kesehatan?</label>
+                                <select id="kesehatan" required>
+                                    <option value="">Pilih jawaban</option>
+                                    <option value="ya">Terpenuhi</option>
+                                    <option value="tidak">Belum terpenuhi</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Persyaratan Ujian?</label>
+                                <select id="ujian" required>
+                                    <option value="">Pilih jawaban</option>
+                                    <option value="ya">Terpenuhi</option>
+                                    <option value="tidak">Belum terpenuhi</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Persyaratan Usia?</label>
+                                <select id="usia" required>
+                                    <option value="">Pilih jawaban</option>
+                                    <option value="ya">Memenuhi</option>
+                                    <option value="tidak">Belum memenuhi</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <h3>Informasi Riwayat Tilang</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Pernah Terkena Tilang?</label>
+                                <select id="pernahTilang" required>
+                                    <option value="">Pilih jawaban</option>
+                                    <option value="tidak">Tidak Pernah</option>
+                                    <option value="ya">Pernah</option>
+                                    <option value="unknown">Belum Diketahui</option>
+                                </select>
+                            </div>
+
+                            <div class="field" id="jenisPelanggaranField" hidden>
+                                <label>Jenis Pelanggaran</label>
+                                <input type="text" id="jenisPelanggaran"
+                                placeholder="Contoh: Melanggar rambu">
+                            </div>
+
+                            <div class="field" id="tanggalTilangField" hidden>
+                                <label>Tanggal Tilang</label>
+                                <input type="date" id="tanggalTilang">
+                            </div>
+
+                            <div class="field" id="statusTilangField" hidden>
+                                <label>Status Penyelesaian</label>
+                                <select id="statusTilang">
+                                    <option value="">Pilih status</option>
+                                    <option value="selesai">Sudah Selesai</option>
+                                    <option value="belum">Belum Selesai</option>
+                                    <option value="unknown">Belum Diketahui</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-btn">
+                                Reset Form
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Simpan Data Pemohon →
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- PEMERIKSAAN -->
+            <section class="page" id="pemeriksaan">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Pemeriksaan <span>Logika</span></h1>
+                        <p>Evaluasi persyaratan berdasarkan proposisi.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <h3>Pilih Pemohon</h3>
+
+                    <div class="field">
+                        <label>Nama Pemohon</label>
+                        <select id="pilihPemohon">
+                            <option value="">Pilih pemohon</option>
+                        </select>
+                    </div>
+
+                    <button class="primary-btn full-btn"
+                    onclick="checkApplicant()">
+                        Jalankan Pemeriksaan →
+                    </button>
+
+                    <div id="logicResult" class="logic-result" hidden></div>
+
+                </div>
+
+                <div class="panel logic-info">
+                    <h3>Model Logika Informatika</h3>
+
+                    <p>P = Persyaratan usia terpenuhi</p>
+                    <p>Q = Administrasi lengkap</p>
+                    <p>R = Persyaratan kesehatan terpenuhi</p>
+                    <p>S = Persyaratan ujian terpenuhi</p>
+
+                    <div class="formula">
+                        K = P ∧ Q ∧ R ∧ S
+                    </div>
+
+                    <small>
+                        K bernilai benar jika seluruh proposisi bernilai benar.
+                    </small>
+                </div>
+
+            </section>
+
+
+            <!-- RIWAYAT TILANG -->
+            <section class="page" id="tilang">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Riwayat <span>Tilang</span></h1>
+                        <p>Informasi riwayat pelanggaran lalu lintas pemohon.</p>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">⚑</div>
+                        <p>Pernah Ditilang</p>
+                        <h2 id="pernahCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <p>Terselesaikan</p>
+                        <h2 id="selesaiCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">!</div>
+                        <p>Belum Selesai</p>
+                        <h2 id="belumCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Daftar Riwayat Tilang</h3>
+                            <small>Catatan berdasarkan data simulasi</small>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jenis Pelanggaran</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tilangTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <strong>Informasi Penting</strong>
+                    <p>
+                        Riwayat tilang dicatat untuk informasi.
+                        Pernah ditilang tidak otomatis menggugurkan
+                        persyaratan penerbitan SIM.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- HASIL -->
+            <section class="page" id="hasil">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Hasil <span>Keputusan</span></h1>
+                        <p>Daftar hasil pemeriksaan logika pemohon.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jenis SIM</th>
+                                    <th>Hasil</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- RIWAYAT -->
+            <section class="page" id="riwayat">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Riwayat <span>Pemeriksaan</span></h1>
+                        <p>Riwayat evaluasi logika yang telah dilakukan.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Waktu</th>
+                                    <th>Hasil</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer>
+            <p>© 2026 SIM SMART | Proyek Logika Informatika Semester 1</p>
+            <small>Aplikasi simulasi akademik.</small>
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
